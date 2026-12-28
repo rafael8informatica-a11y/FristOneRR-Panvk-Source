@@ -9,10 +9,14 @@ mesa_clc = '/data/data/com.termux/files/home/mesa/build-host/src/util/mesa_clc'
 [host_machine]
 system = 'android'
 cpu_family = 'aarch64'
-cpu = 'armv8-a'
+cpu = 'cortex-a76'
 endian = 'little'
 
 [built-in options]
+c_args = ['-O3', '-march=armv8.2-a+dotprod+fp16+rcpc', '-mcpu=cortex-a76', '-fomit-frame-pointer', '-fno-semantic-interposition', '-ffast-math', '-DNDEBUG']
+cpp_args = ['-O3', '-march=armv8.2-a+dotprod+fp16+rcpc', '-mcpu=cortex-a76', '-fomit-frame-pointer', '-fno-semantic-interposition', '-ffast-math', '-DNDEBUG']
+c_link_args = ['-Wl,--gc-sections', '-Wl,-O3']
+cpp_link_args = ['-Wl,--gc-sections', '-Wl,-O3']
 
 [properties]
 platform-sdk-version = '35'
