@@ -1,6 +1,12 @@
 ---
 name: PanVK kbase release packages
 
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '*'
+      
 'on':
   workflow_dispatch:
     inputs:
